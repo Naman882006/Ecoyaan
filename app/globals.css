@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+.success-ring {
+  box-shadow: 0 0 0 10px rgba(47, 158, 99, 0.12);
+}

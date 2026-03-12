@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" role="img" aria-labelledby="title desc">
+  <title id="title">Reusable cotton produce bags</title>
+  <desc id="desc">Illustration placeholder for reusable cotton produce bags</desc>
+  <defs>
+    <linearGradient id="bg2" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdfa"/>
+      <stop offset="100%" stop-color="#ccfbf1"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" rx="28" fill="url(#bg2)"/>
+  <g transform="translate(54 58)">
+    <path d="M18 40C18 18 34 6 52 6s34 12 34 34" fill="none" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+    <rect x="0" y="38" width="104" height="132" rx="16" fill="#99f6e4" stroke="#0f766e" stroke-width="4"/>
+    <path d="M16 84h72M16 108h72M16 132h72" stroke="#14b8a6" stroke-width="6" stroke-linecap="round"/>
+    <path d="M114 52c0-20 15-32 31-32s31 12 31 32" fill="none" stroke="#115e59" stroke-width="8" stroke-linecap="round"/>
+    <rect x="96" y="50" width="96" height="120" rx="14" fill="#5eead4" stroke="#115e59" stroke-width="4"/>
+    <circle cx="144" cy="102" r="22" fill="#ccfbf1"/>
+    <path d="M130 102h28M144 88v28" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="150" y="268" text-anchor="middle" fill="#134e4a" font-size="18" font-family="Arial, sans-serif">Reusable Bags</text>
+</svg>
