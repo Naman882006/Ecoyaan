@@ -6,12 +6,14 @@ import type { CartResponse } from '@/types/cart';
 
 type CheckoutState = {
   cart: CartResponse;
-  address: ShippingAddress | null;
+  addresses: ShippingAddress[];
+  selectedAddressIndex: number | null;
 };
 
 type CheckoutAction =
   | { type: 'SET_CART'; payload: CartResponse }
-  | { type: 'SET_ADDRESS'; payload: ShippingAddress }
+  | { type: 'ADD_ADDRESS'; payload: ShippingAddress }
+  | { type: 'SET_SELECTED_ADDRESS'; payload: number }
   | { type: 'CLEAR' }
   | { type: 'HYDRATE'; payload: CheckoutState };
 
@@ -19,7 +21,8 @@ type CheckoutContextValue = {
   state: CheckoutState;
   hydrated: boolean;
   setCart: (cart: CartResponse) => void;
-  setAddress: (address: ShippingAddress) => void;
+  addAddress: (address: ShippingAddress) => void;
+  setSelectedAddress: (index: number) => void;
   clearCheckout: () => void;
 };
 
@@ -30,10 +33,20 @@ export const emptyCart: CartResponse = {
   shipping_fee: 0,
   discount_applied: 0
 };
+let savedState: any = {};
 
-const initialState: CheckoutState = {
-  cart: emptyCart,
-  address: null
+if (typeof window !== "undefined") {
+  const stored = localStorage.getItem("checkout");
+  savedState = stored ? JSON.parse(stored) : {};
+}
+const initialState = {
+  cart: savedState.cart || {
+    cartItems: [],
+    shipping_fee: 50,
+    discount_applied: 0
+  },
+  addresses: savedState.addresses || [],
+  selectedAddressIndex: savedState.selectedAddressIndex ?? null
 };
 
 const CheckoutContext = createContext<CheckoutContextValue | null>(null);
@@ -42,8 +55,10 @@ function checkoutReducer(state: CheckoutState, action: CheckoutAction): Checkout
   switch (action.type) {
     case 'SET_CART':
       return { ...state, cart: action.payload };
-    case 'SET_ADDRESS':
-      return { ...state, address: action.payload };
+    case 'ADD_ADDRESS':
+      return { ...state, addresses: [...(state.addresses || []), action.payload] };
+    case 'SET_SELECTED_ADDRESS':
+      return { ...state, selectedAddressIndex: action.payload };
     case 'HYDRATE':
       return action.payload;
     case 'CLEAR':
@@ -82,8 +97,12 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
     dispatch({ type: 'SET_CART', payload: cart });
   }, []);
 
-  const setAddress = useCallback((address: ShippingAddress) => {
-    dispatch({ type: 'SET_ADDRESS', payload: address });
+  const addAddress = useCallback((address: ShippingAddress) => {
+    dispatch({ type: 'ADD_ADDRESS', payload: address });
+  }, []);
+
+  const setSelectedAddress = useCallback((index: number) => {
+    dispatch({ type: 'SET_SELECTED_ADDRESS', payload: index });
   }, []);
 
   const clearCheckout = useCallback(() => {
@@ -92,8 +111,8 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ state, hydrated, setCart, setAddress, clearCheckout }),
-    [clearCheckout, hydrated, setAddress, setCart, state]
+    () => ({ state, hydrated, setCart, addAddress, setSelectedAddress, clearCheckout }),
+    [clearCheckout, hydrated, setCart, addAddress, setSelectedAddress, state]
   );
 
   return <CheckoutContext.Provider value={value}>{children}</CheckoutContext.Provider>;

@@ -10,23 +10,23 @@ function CartItemBase({ item, priority = false }: { item: CartItemType; priority
   const subtotal = item.product_price * quantity;
 
   return (
-    <article className="grid grid-cols-[84px_1fr] gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-[100px_1fr]">
+    <article className="flex gap-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
       <Image
         src={item.image}
         alt={item.product_name}
         width={100}
         height={100}
         priority={priority}
-        className="h-[84px] w-[84px] rounded-xl object-cover sm:h-[100px] sm:w-[100px]"
+        className="h-20 w-20 rounded-xl object-cover sm:h-24 sm:w-24"
       />
-      <div className="flex flex-col justify-between gap-2">
+      <div className="flex flex-1 flex-col justify-between">
         <div>
-          <h3 className="text-base font-semibold text-slate-900">{item.product_name}</h3>
-          <p className="text-sm text-slate-500">Unit price: {formatCurrency(item.product_price)}</p>
+          <h3 className="text-lg font-semibold text-gray-900">{item.product_name}</h3>
+          <p className="text-sm text-gray-600">Unit price: {formatCurrency(item.product_price)}</p>
         </div>
         <div className="flex items-center justify-between">
-          <p className="text-sm text-slate-600">Qty: {quantity}</p>
-          <p className="text-sm font-semibold text-slate-900">Subtotal: {formatCurrency(subtotal)}</p>
+          <p className="text-sm font-medium text-gray-700">Qty: {quantity}</p>
+          <p className="text-lg font-bold text-gray-900">Subtotal: {formatCurrency(subtotal)}</p>
         </div>
       </div>
     </article>

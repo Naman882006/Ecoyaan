@@ -8,13 +8,16 @@ import { shippingAddressSchema } from '@/utils/validators';
 type AddressFormProps = {
   initialValues?: ShippingAddress;
   onSubmit: (values: ShippingAddress) => void;
+  title?: string;
+  submitText?: string;
 };
 
-export function AddressForm({ initialValues, onSubmit }: AddressFormProps) {
+export function AddressForm({ initialValues, onSubmit, title = "Add New Address", submitText = "Add Address" }: AddressFormProps) {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting }
+    formState: { errors, isSubmitting },
+    reset
   } = useForm<ShippingAddress>({
     resolver: zodResolver(shippingAddressSchema),
     defaultValues: initialValues ?? {
@@ -27,87 +30,92 @@ export function AddressForm({ initialValues, onSubmit }: AddressFormProps) {
     }
   });
 
+  const handleFormSubmit = (values: ShippingAddress) => {
+    onSubmit(values);
+    reset();
+  };
+
   return (
     <form
       noValidate
-      onSubmit={handleSubmit(onSubmit)}
-      className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+      onSubmit={handleSubmit(handleFormSubmit)}
+      className="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg"
     >
-      <h1 className="text-xl font-semibold">Shipping Address</h1>
+      <h2 className="text-xl font-bold text-gray-900 mb-6">{title}</h2>
 
-      <label className="grid gap-1 text-sm font-medium text-slate-700">
-        Full Name
-        <input
-          aria-label="Full Name"
-          {...register('fullName')}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
-        />
-        {errors.fullName ? <span className="text-xs text-red-600">{errors.fullName.message}</span> : null}
-      </label>
+      <div className="grid gap-4">
+        <label className="block">
+          <span className="text-sm font-medium text-gray-700">Full Name</span>
+          <input
+            aria-label="Full Name"
+            {...register('fullName')}
+            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          />
+          {errors.fullName && <span className="text-xs text-red-600 mt-1 block">{errors.fullName.message}</span>}
+        </label>
 
-      <label className="grid gap-1 text-sm font-medium text-slate-700">
-        Email
-        <input
-          type="email"
-          aria-label="Email"
-          {...register('email')}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
-        />
-        {errors.email ? <span className="text-xs text-red-600">{errors.email.message}</span> : null}
-      </label>
+        <label className="block">
+          <span className="text-sm font-medium text-gray-700">Email</span>
+          <input
+            type="email"
+            aria-label="Email"
+            {...register('email')}
+            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          />
+          {errors.email && <span className="text-xs text-red-600 mt-1 block">{errors.email.message}</span>}
+        </label>
 
-      <label className="grid gap-1 text-sm font-medium text-slate-700">
-        Phone Number
-        <input
-          inputMode="numeric"
-          aria-label="Phone Number"
-          {...register('phoneNumber')}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
-        />
-        {errors.phoneNumber ? (
-          <span className="text-xs text-red-600">{errors.phoneNumber.message}</span>
-        ) : null}
-      </label>
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        <label className="grid gap-1 text-sm font-medium text-slate-700 sm:col-span-1">
-          PIN Code
+        <label className="block">
+          <span className="text-sm font-medium text-gray-700">Phone Number</span>
           <input
             inputMode="numeric"
-            aria-label="PIN Code"
-            {...register('pinCode')}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+            aria-label="Phone Number"
+            {...register('phoneNumber')}
+            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
-          {errors.pinCode ? <span className="text-xs text-red-600">{errors.pinCode.message}</span> : null}
+          {errors.phoneNumber && <span className="text-xs text-red-600 mt-1 block">{errors.phoneNumber.message}</span>}
         </label>
 
-        <label className="grid gap-1 text-sm font-medium text-slate-700 sm:col-span-1">
-          City
-          <input
-            aria-label="City"
-            {...register('city')}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
-          />
-          {errors.city ? <span className="text-xs text-red-600">{errors.city.message}</span> : null}
-        </label>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <label className="block sm:col-span-1">
+            <span className="text-sm font-medium text-gray-700">PIN Code</span>
+            <input
+              inputMode="numeric"
+              aria-label="PIN Code"
+              {...register('pinCode')}
+              className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            />
+            {errors.pinCode && <span className="text-xs text-red-600 mt-1 block">{errors.pinCode.message}</span>}
+          </label>
 
-        <label className="grid gap-1 text-sm font-medium text-slate-700 sm:col-span-1">
-          State
-          <input
-            aria-label="State"
-            {...register('state')}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
-          />
-          {errors.state ? <span className="text-xs text-red-600">{errors.state.message}</span> : null}
-        </label>
+          <label className="block sm:col-span-1">
+            <span className="text-sm font-medium text-gray-700">City</span>
+            <input
+              aria-label="City"
+              {...register('city')}
+              className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            />
+            {errors.city && <span className="text-xs text-red-600 mt-1 block">{errors.city.message}</span>}
+          </label>
+
+          <label className="block sm:col-span-1">
+            <span className="text-sm font-medium text-gray-700">State</span>
+            <input
+              aria-label="State"
+              {...register('state')}
+              className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            />
+            {errors.state && <span className="text-xs text-red-600 mt-1 block">{errors.state.message}</span>}
+          </label>
+        </div>
       </div>
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-2 rounded-xl bg-brand-500 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+        className="mt-6 w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        Continue to Payment
+        {isSubmitting ? 'Adding...' : submitText}
       </button>
     </form>
   );

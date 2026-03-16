@@ -25,7 +25,7 @@ describe('CheckoutContext', () => {
         discount_applied: 0
       });
 
-      result.current.setAddress({
+      result.current.addAddress({
         fullName: 'User',
         email: 'user@example.com',
         phoneNumber: '9999999999',
@@ -33,9 +33,11 @@ describe('CheckoutContext', () => {
         city: 'Bengaluru',
         state: 'Karnataka'
       });
+      result.current.setSelectedAddress(0);
     });
 
     expect(result.current.state.cart.cartItems).toHaveLength(1);
-    expect(result.current.state.address?.city).toBe('Bengaluru');
+    expect(result.current.state.addresses[0]?.city).toBe('Bengaluru');
+    expect(result.current.state.selectedAddressIndex).toBe(0);
   });
 });

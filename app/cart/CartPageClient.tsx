@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { CartItem as CartItemComponent } from '@/components/CartItem';
 import { CheckoutStepper } from '@/components/CheckoutStepper';
 import { OrderSummary } from '@/components/OrderSummary';
+import  StickyActionBar  from '@/components/StickyActionBar';
 import { useCheckout } from '@/hooks/useCheckout';
 import type { CartResponse } from '@/types/cart';
 
@@ -18,13 +19,13 @@ export function CartPageClient({ initialCart }: { initialCart: CartResponse }) {
   const hasItems = state.cart.cartItems.length > 0;
 
   return (
-    <section className="space-y-6">
+    <section className="space-y-6 pb-24">
       <CheckoutStepper currentStep={1} />
 
       {!hasItems ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <h1 className="text-2xl font-semibold">Your cart is empty</h1>
-          <p className="mt-2 text-sm text-slate-600">Add sustainable products to proceed.</p>
+        <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-lg">
+          <h1 className="text-2xl font-bold text-gray-900">Your cart is empty</h1>
+          <p className="mt-2 text-sm text-gray-600">Add sustainable products to proceed.</p>
         </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-3">
@@ -38,7 +39,7 @@ export function CartPageClient({ initialCart }: { initialCart: CartResponse }) {
             action={
               <Link
                 href="/shipping"
-                className="inline-flex w-full items-center justify-center rounded-xl bg-brand-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+                className="inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
               >
                 Proceed to Checkout
               </Link>
@@ -46,6 +47,11 @@ export function CartPageClient({ initialCart }: { initialCart: CartResponse }) {
           />
         </div>
       )}
+{hasItems && (
+  <StickyActionBar
+    nextHref="/shipping"
+  />
+)}
     </section>
   );
 }

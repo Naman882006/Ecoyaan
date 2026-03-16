@@ -21,23 +21,23 @@ export function OrderSummary({ cart, action }: { cart: CartResponse; action?: Re
   }, [cart.cartItems, cart.discount_applied, cart.shipping_fee]);
 
   return (
-    <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-semibold">Order Summary</h2>
-      <dl className="mt-4 space-y-2 text-sm">
+    <aside className="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg">
+      <h2 className="text-xl font-bold text-gray-900">Order Summary</h2>
+      <dl className="mt-6 space-y-3 text-sm">
         <div className="flex items-center justify-between">
-          <dt className="text-slate-600">Subtotal</dt>
-          <dd>{formatCurrency(summary.totals.subtotal)}</dd>
+          <dt className="text-gray-600">Subtotal</dt>
+          <dd className="font-medium text-gray-900">{formatCurrency(summary.totals.subtotal)}</dd>
         </div>
         <div className="flex items-center justify-between">
-          <dt className="text-slate-600">Shipping Fee</dt>
-          <dd>{formatCurrency(summary.totals.shippingFee)}</dd>
+          <dt className="text-gray-600">Shipping Fee</dt>
+          <dd className="font-medium text-gray-900">{formatCurrency(summary.totals.shippingFee)}</dd>
         </div>
         <div className="flex items-center justify-between">
-          <dt className="text-slate-600">Discount</dt>
-          <dd>-{formatCurrency(summary.totals.discountApplied)}</dd>
+          <dt className="text-gray-600">Discount</dt>
+          <dd className="font-medium text-green-600">-{formatCurrency(summary.totals.discountApplied)}</dd>
         </div>
-        <div className="mt-3 border-t border-slate-200 pt-3">
-          <div className="flex items-center justify-between text-base font-semibold">
+        <div className="mt-4 border-t border-gray-200 pt-4">
+          <div className="flex items-center justify-between text-lg font-bold text-gray-900">
             <dt>Grand Total</dt>
             <dd>{formatCurrency(summary.totals.grandTotal)}</dd>
           </div>
@@ -45,12 +45,12 @@ export function OrderSummary({ cart, action }: { cart: CartResponse; action?: Re
       </dl>
 
       {summary.hasError ? (
-        <p className="mt-3 rounded-lg bg-red-50 p-2 text-xs text-red-700">
+        <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
           Invalid total detected. Please re-check cart values.
         </p>
       ) : null}
 
-      {action ? <div className="mt-5">{action}</div> : null}
+      {action ? <div className="mt-6">{action}</div> : null}
     </aside>
   );
 }

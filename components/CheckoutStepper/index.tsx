@@ -9,24 +9,41 @@ const steps = [
 
 export function CheckoutStepper({ currentStep }: { currentStep: number }) {
   return (
-    <nav aria-label="Checkout Steps" className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <ol className="grid grid-cols-4 gap-2">
-        {steps.map((step) => {
+    <nav aria-label="Checkout Steps" className="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg">
+      <ol className="flex items-center justify-between">
+        {steps.map((step, index) => {
           const isActive = currentStep === step.id;
           const isDone = currentStep > step.id;
 
           return (
-            <li key={step.id} className="text-center text-xs sm:text-sm">
-              <span
-                className={[
-                  'inline-flex w-full items-center justify-center rounded-lg px-2 py-2 font-medium',
-                  isActive ? 'bg-brand-500 text-white' : '',
-                  isDone ? 'bg-brand-100 text-brand-700' : '',
-                  !isActive && !isDone ? 'bg-slate-100 text-slate-500' : ''
-                ].join(' ')}
-              >
-                {step.label}
-              </span>
+            <li key={step.id} className="flex items-center">
+              <div className="flex flex-col items-center">
+                <span
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold ${
+                    isActive
+                      ? 'bg-blue-600 text-white'
+                      : isDone
+                      ? 'bg-green-600 text-white'
+                      : 'bg-gray-200 text-gray-600'
+                  }`}
+                >
+                  {isDone ? '✓' : step.id}
+                </span>
+                <span
+                  className={`mt-2 text-xs font-medium ${
+                    isActive ? 'text-blue-600' : isDone ? 'text-green-600' : 'text-gray-500'
+                  }`}
+                >
+                  {step.label}
+                </span>
+              </div>
+              {index < steps.length - 1 && (
+                <div
+                  className={`mx-4 h-0.5 w-12 sm:w-16 lg:w-24 ${
+                    currentStep > step.id ? 'bg-green-600' : 'bg-gray-200'
+                  }`}
+                />
+              )}
             </li>
           );
         })}
